@@ -20,7 +20,7 @@ body {
 button {
   margin: 0 8px;
   padding: 12px 24px;
-  background: #727272;
+  background: #bbc3c6;
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -53,10 +53,10 @@ button {
   text-align: center;
   background: #1c1c20;
   color: #fff;
-  border: 1px solid #727272;
+  border: 1px solid #bbc3c6;
   border-radius: 6px;
 }
 
 .time.finished {
-  color: #ff6b6b;
+  color: #3ba9b5;
 }
