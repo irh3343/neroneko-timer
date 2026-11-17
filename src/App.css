@@ -26,3 +26,37 @@ button {
   border-radius: 8px;
   font-size: 16px;
 }
+
+.tabs {
+  margin-bottom: 40px;
+}
+
+.tabs button {
+  background: transparent;
+  border: 1px solid #bbc3c6;
+}
+
+.tabs button.active {
+  background: #bbc3c6;
+}
+
+.timer-inputs {
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.timer-inputs input {
+  width: 60px;
+  margin: 0 6px;
+  padding: 6px;
+  font-size: 16px;
+  text-align: center;
+  background: #1c1c20;
+  color: #fff;
+  border: 1px solid #727272;
+  border-radius: 6px;
+}
+
+.time.finished {
+  color: #ff6b6b;
+}
