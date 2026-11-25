@@ -20,7 +20,7 @@ body {
 button {
   margin: 0 8px;
   padding: 12px 24px;
-  background: #bbc3c6;
+  background: #515354;
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -33,11 +33,11 @@ button {
 
 .tabs button {
   background: transparent;
-  border: 1px solid #bbc3c6;
+  border: 1px solid #515354;
 }
 
 .tabs button.active {
-  background: #bbc3c6;
+  background: #515354;
 }
 
 .timer-inputs {
@@ -53,10 +53,10 @@ button {
   text-align: center;
   background: #1c1c20;
   color: #fff;
-  border: 1px solid #bbc3c6;
+  border: 1px solid #515354;
   border-radius: 6px;
 }
 
 .time.finished {
-  color: #3ba9b5;
+  color: #515354;
 }
