@@ -15,7 +15,7 @@ function beep() {
   osc.onended = () => ctx.close();
 }
 
-export default function Timer() {
+export default function Timer({ onRunningChange }) {
   const [minutes, setMinutes] = useState(3);
   const [secs, setSecs] = useState(0);
   const [remaining, setRemaining] = useState(3 * 60); // 残り秒数
@@ -31,12 +31,19 @@ export default function Timer() {
       setRemaining(left);
       if (left === 0) {
         setRunning(false);
+        onRunningChange(false);
         setFinished(true);
         beep();
       }
     }, 250);
     return () => clearInterval(id);
-  }, [running]);
+  }, [running, onRunningChange]);
+
+  // 開始・停止を親（BGM）にも伝える
+  function changeRunning(value) {
+    setRunning(value);
+    onRunningChange(value);
+  }
 
   // 入力が変わったら残り時間もそれに合わせる
   function changeTime(m, s) {
@@ -52,11 +59,11 @@ export default function Timer() {
     if (remaining === 0) return;
     endAtRef.current = Date.now() + remaining * 1000;
     setFinished(false);
-    setRunning(true);
+    changeRunning(true);
   }
 
   function reset() {
-    setRunning(false);
+    changeRunning(false);
     setFinished(false);
     setRemaining(minutes * 60 + secs);
   }
@@ -87,7 +94,7 @@ export default function Timer() {
         {formatTime(remaining)}
       </div>
 
-      <button onClick={running ? () => setRunning(false) : start}>
+      <button onClick={running ? () => changeRunning(false) : start}>
         {running ? "停止" : "開始"}
       </button>
       <button onClick={reset}>リセット</button>
