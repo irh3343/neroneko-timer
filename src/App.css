@@ -60,3 +60,38 @@ button {
 .time.finished {
   color: #515354;
 }
+
+.bgm {
+  margin-top: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bgm button {
+  margin: 0;
+}
+
+.bgm .bgm-toggle {
+  background: transparent;
+  border: 1px solid #515354;
+}
+
+.bgm .bgm-toggle.active {
+  background: #515354;
+}
+
+.bgm button:disabled {
+  opacity: 0.4;
+}
+
+.bgm select {
+  padding: 10px;
+  font-size: 16px;
+  background: #1c1c20;
+  color: #fff;
+  border: 1px solid #515354;
+  border-radius: 8px;
+}
