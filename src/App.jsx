@@ -15,6 +15,20 @@ function bgmUrl(track) {
   return `${import.meta.env.BASE_URL}bgm/${track.file}`;
 }
 
+function Wave({ level }) {
+  return (
+    <svg
+      className="wave"
+      viewBox="0 0 1440 120"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      style={{ opacity: level }}
+    >
+      <path d="M0 60 Q360 0 720 60 T1440 60 V120 H0Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export default function App() {
   const [mode, setMode] = useState("stopwatch");
   const [bgmOn, setBgmOn] = useState(false); // デフォルトはオフ
