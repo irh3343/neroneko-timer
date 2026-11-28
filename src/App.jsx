@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import Stopwatch from "./Stopwatch";
 import Timer from "./Timer";
 import "./App.css";
+import Wave from "./Wave";
 
 // BGMの一覧。曲は public/bgm/ に置き、ここに追加する
 const BGM_LIST = [
@@ -13,20 +14,6 @@ const BGM_LIST = [
 
 function bgmUrl(track) {
   return `${import.meta.env.BASE_URL}bgm/${track.file}`;
-}
-
-function Wave({ level }) {
-  return (
-    <svg
-      className="wave"
-      viewBox="0 0 1440 120"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      style={{ opacity: level }}
-    >
-      <path d="M0 60 Q360 0 720 60 T1440 60 V120 H0Z" fill="currentColor" />
-    </svg>
-  );
 }
 
 export default function App() {
