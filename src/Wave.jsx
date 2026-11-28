@@ -3,7 +3,7 @@ import "./Wave.css";
 // level: 0〜1（水位）
 export default function Wave({ level = 0 }) {
   return (
-    <div className="wave" style={{ height: `${level * 100}%` }}>
+    <div className="wave" style={{ height: `${level * 100}vh` }}>
       <svg
         className="wave-layer wave-cyan"
         viewBox="0 0 1440 200"
