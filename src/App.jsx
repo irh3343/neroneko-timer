@@ -4,13 +4,12 @@ import Timer from "./Timer";
 import "./App.css";
 
 // BGMの一覧。曲は public/bgm/ に置き、ここに追加する
-const BGM_LIST = [{ title: "Neon Drift", file: "Neon Drift.mp3" }];
-
-const BGM_LIST = [{ title: "Ennui Cafe", file: "Ennui Cafe.mp3" }];
-
-const BGM_LIST = [{ title: "Under Bar2", file: "Under Bar2.mp3" }];
-
-const BGM_LIST = [{ title: "BGM 2", file: "BGM 2.mp3" }];
+const BGM_LIST = [
+  { title: "Neon Drift", file: "Neon Drift.mp3" },
+  { title: "Ennui Cafe", file: "Ennui Cafe.mp3" },
+  { title: "Under Bar2", file: "Under Bar2.mp3" },
+  { title: "BGM 2", file: "BGM 2.mp3" },
+];
 
 function bgmUrl(track) {
   return `${import.meta.env.BASE_URL}bgm/${track.file}`;
