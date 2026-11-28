@@ -95,6 +95,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <Wave level={0.5} />
       <div className="tabs">
         <button
           className={mode === "stopwatch" ? "active" : ""}
