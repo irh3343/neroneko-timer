@@ -96,3 +96,8 @@ button {
   border: 1px solid #515354;
   border-radius: 8px;
 }
+
+.app > *:not(.wave) {
+  position: relative;
+  z-index: 1;
+}
