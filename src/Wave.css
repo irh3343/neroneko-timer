@@ -6,6 +6,7 @@
   min-height: 24px;
   transition: height 1s linear;
   pointer-events: none;
+  z-index: 0;
 }
 
 .wave-layer {
