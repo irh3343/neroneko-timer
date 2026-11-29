@@ -8,7 +8,7 @@ import Wave from "./Wave";
 const BGM_LIST = [
   { title: "Neon Drift", file: "Neon Drift.mp3" },
   { title: "Ennui Cafe", file: "Ennui Cafe.mp3" },
-  { title: "Under Bar2", file: "Under Bar.mp3" },
+  { title: "Under Bar", file: "Under Bar.mp3" },
 ];
 
 function bgmUrl(track) {
