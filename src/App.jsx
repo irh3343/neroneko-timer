@@ -22,6 +22,7 @@ export default function App() {
   const [previewing, setPreviewing] = useState(false); // 試聴中か
   const [trackIndex, setTrackIndex] = useState(0);
   const audioRef = useRef(null);
+  const [seconds, setSeconds] = useState(0);
 
   // Audio は最初に使うときに作る（スマホはボタン操作の中で再生する必要がある）
   function getAudio() {
@@ -95,7 +96,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Wave level={0.5} />
+      <Wave level={Math.min(seconds / 3600, 1)} />
       <div className="tabs">
         <button
           className={mode === "stopwatch" ? "active" : ""}
@@ -112,7 +113,10 @@ export default function App() {
       </div>
 
       {mode === "stopwatch" ? (
-        <Stopwatch onRunningChange={handleRunningChange} />
+        <Stopwatch
+          onRunningChange={handleRunningChange}
+          onSecondsChange={setSeconds}
+        />
       ) : (
         <Timer onRunningChange={handleRunningChange} />
       )}
