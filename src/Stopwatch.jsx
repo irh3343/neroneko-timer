@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { formatTime } from "./formatTime";
 
-export default function Stopwatch({ onRunningChange }) {
+export default function Stopwatch({ onRunningChange, onSecondsChange }) {
   const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(false);
 
@@ -12,6 +12,10 @@ export default function Stopwatch({ onRunningChange }) {
     }, 1000);
     return () => clearInterval(id);
   }, [running]);
+
+  useEffect(() => {
+    onSecondsChange(seconds);
+  }, [seconds, onSecondsChange]);
 
   // 開始・停止を親（BGM）にも伝える
   function changeRunning(value) {
