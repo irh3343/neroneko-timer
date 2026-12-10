@@ -96,7 +96,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Wave level={Math.min(seconds / 3600, 1)} />
+      <Wave level={waterLevel(seconds, 3600)} />
       <div className="tabs">
         <button
           className={mode === "stopwatch" ? "active" : ""}
