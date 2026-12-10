@@ -28,6 +28,7 @@ export default function App() {
   const [trackIndex, setTrackIndex] = useState(0);
   const audioRef = useRef(null);
   const [seconds, setSeconds] = useState(0);
+  const [timerLevel, setTimerLevel] = useState(1);
 
   // Audio は最初に使うときに作る（スマホはボタン操作の中で再生する必要がある）
   function getAudio() {
@@ -101,7 +102,9 @@ export default function App() {
 
   return (
     <div className="app">
-      <Wave level={waterLevel(seconds, 3600)} />
+      <Wave
+        level={mode === "stopwatch" ? waterLevel(seconds, 3600) : timerLevel}
+      />
       <div className="tabs">
         <button
           className={mode === "stopwatch" ? "active" : ""}
@@ -123,7 +126,10 @@ export default function App() {
           onSecondsChange={setSeconds}
         />
       ) : (
-        <Timer onRunningChange={handleRunningChange} />
+        <Timer
+          onRunningChange={handleRunningChange}
+          onLevelChange={setTimerLevel}
+        />
       )}
 
       <div className="bgm">
