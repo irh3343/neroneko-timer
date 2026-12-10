@@ -15,7 +15,7 @@ function beep() {
   osc.onended = () => ctx.close();
 }
 
-export default function Timer({ onRunningChange }) {
+export default function Timer({ onRunningChange, onLevelChange }) {
   const [minutes, setMinutes] = useState(3);
   const [secs, setSecs] = useState(0);
   const [remaining, setRemaining] = useState(3 * 60); // 残り秒数
@@ -27,7 +27,10 @@ export default function Timer({ onRunningChange }) {
     if (!running) return;
     const id = setInterval(() => {
       // 終了時刻から逆算するので、setInterval の遅れで時間がずれない
-      const left = Math.max(0, Math.ceil((endAtRef.current - Date.now()) / 1000));
+      const left = Math.max(
+        0,
+        Math.ceil((endAtRef.current - Date.now()) / 1000),
+      );
       setRemaining(left);
       if (left === 0) {
         setRunning(false);
@@ -38,6 +41,11 @@ export default function Timer({ onRunningChange }) {
     }, 250);
     return () => clearInterval(id);
   }, [running, onRunningChange]);
+
+  useEffect(() => {
+    const total = minutes * 60 + secs;
+    onLevelChange(total > 0 ? remaining / total : 0);
+  }, [remaining, minutes, secs, onLevelChange]);
 
   // 開始・停止を親（BGM）にも伝える
   function changeRunning(value) {
