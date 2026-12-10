@@ -15,6 +15,11 @@ function bgmUrl(track) {
   return `${import.meta.env.BASE_URL}bgm/${track.file}`;
 }
 
+function waterLevel(seconds, duration) {
+  if (!duration) return 0;
+  return Math.min(Math.max(seconds / duration, 0), 1);
+}
+
 export default function App() {
   const [mode, setMode] = useState("stopwatch");
   const [bgmOn, setBgmOn] = useState(false); // デフォルトはオフ
